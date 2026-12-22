@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Georgyptrainer · Entrenamiento Online & Nutrición</title>
-  <meta name="description" content="Entrenamiento personalizado y asesoría nutricional online. Más de 40 clientes transformados. Planes desde 70€ al mes." />
+  <meta name="claude:search" content="Landing page de un entrenador personal online con foto de fondo en oscuro. Muestra tres planes de coaching mensual (60, 100 y 149 euros), entrenamiento presencial 1:1 y bono de 10 sesiones en Madrid, pasos para empezar y un formulario de contacto. Estilo oscuro con acentos en verde lima." />
+  <meta name="description" content="Entrenamiento personalizado y asesoría nutricional online. Más de 40 clientes transformados. Planes online desde 60€ al mes y entrenamiento 1:1 en Madrid." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
@@ -288,9 +289,11 @@
     /* SERVICES */
     .services-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr 1fr 1fr;
       gap: 14px;
     }
+
+    #servicios { max-width: 900px; }
 
     .service-card {
       background: #161616;
@@ -354,7 +357,15 @@
       gap: 14px;
     }
 
-    #precios { max-width: 900px; }
+    #precios, #presencial { max-width: 900px; }
+
+    .pricing-grid.two { grid-template-columns: 1fr 1fr; }
+
+    .price-big.ask { font-size: 1.7rem; }
+
+    @media (max-width: 760px) {
+      .services-grid, .pricing-grid, .pricing-grid.two { grid-template-columns: 1fr; }
+    }
 
     .price-card {
       background: #161616;
@@ -689,9 +700,17 @@
       .hero { padding: 4rem 1.25rem 3rem; }
       .stats { margin: 0 1.25rem 3rem; }
       section { padding: 3rem 1.25rem; }
-      .services-grid, .pricing-grid { grid-template-columns: 1fr; }
+      .services-grid, .pricing-grid, .pricing-grid.two { grid-template-columns: 1fr; }
       .field-row { grid-template-columns: 1fr; }
     }
+
+    /* FONDO BLANCO: tarjetas, cuadros, formulario y nav mantienen el gris oscuro original */
+    body { background: #ffffff; }
+    .section-label { color: #5f5c57; }
+    .section-label::after { background: #dcdcd7; }
+    footer { border-top-color: #e6e6e2; color: #5f5c57; }
+    footer strong { color: #111111; }
+    footer a { color: #111111; text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -701,6 +720,7 @@
     <ul class="nav-links">
       <li><a href="#servicios">Servicios</a></li>
       <li><a href="#precios">Precios</a></li>
+      <li><a href="#presencial">1:1 Madrid</a></li>
       <li><a href="#contacto">Contacto</a></li>
     </ul>
     <a href="#contacto" class="nav-cta">Empezar ahora</a>
@@ -710,31 +730,17 @@
     <div class="hero-inner">
       <span class="hero-eyebrow">Entrenamiento online & nutrición</span>
       <h1>TRANSFORMA<br>TU <span class="accent">CUERPO</span><br>Y MENTE</h1>
-      <p class="hero-desc">Juegas al pádel, corres o compites en crossfit los fines de semana — pero entre reuniones y planes, no te queda tiempo para entrenar fuerza. Y sin ella, tu deporte no rinde igual: te fatigas antes, tardas más en recuperar y el riesgo de lesión sube. Yo soy tu complemento: entrenamiento de fuerza y calistenia enfocado en recomposición corporal, diseñado para encajar en tu semana, no para ocupártela entera. Menos horas de gimnasio, más rendimiento donde realmente importa. Entrenamiento online + nutrición, 100% personalizado. Reserva tu llamada gratuita y empecemos.</p>
+      <p class="hero-desc">Quieres ganar fuerza y bajar de peso, pero no sabes por dónde empezar. Y entre el trabajo y todo lo demás, no tienes tiempo ni cabeza para planificarlo. Lo entiendo. Por eso lo hago yo: diseño tu entrenamiento de fuerza (y tu alimentación, si la quieres incluir) adaptado a tu agenda, y te digo exactamente qué hacer cada día. Tú solo ejecutas. Sin horas infinitas de gimnasio, sin darle vueltas y con revisión semanal para ajustar lo que haga falta. Escríbeme hoy y te preparo un plan a tu medida.</p>
       <div class="badges">
         <span class="badge">Entrenador certificado</span>
         <span class="badge">Nutricionista</span>
         <span class="badge">100% online</span>
+        <span class="badge">1:1 en Madrid</span>
       </div>
       <div class="cta-row">
         <a href="#contacto" class="btn-primary"><i class="ti ti-arrow-right"></i> Empezar ahora</a>
         <a href="#precios" class="btn-ghost"><i class="ti ti-tag"></i> Ver precios</a>
       </div>
-    </div>
-  </div>
-
-  <div class="stats">
-    <div class="stat">
-      <span class="stat-num">+40</span>
-      <span class="stat-lbl">Clientes</span>
-    </div>
-    <div class="stat">
-      <span class="stat-num">5</span>
-      <span class="stat-lbl">Años de exp.</span>
-    </div>
-    <div class="stat">
-      <span class="stat-num">100%</span>
-      <span class="stat-lbl">Personalizado</span>
     </div>
   </div>
 
@@ -755,48 +761,39 @@
         <p>Planes de alimentación equilibrados según tus metas, preferencias y estilo de vida.</p>
         <a href="#precios" class="card-link">Ver precios <i class="ti ti-arrow-right"></i></a>
       </div>
+      <div class="service-card">
+        <div class="service-card-top" style="background: #f5f0e8;"></div>
+        <i class="ti ti-map-pin"></i>
+        <h3>Entrenamiento 1:1 en Madrid</h3>
+        <p>Sesiones presenciales cara a cara, con técnica corregida en directo. Disponible también en bono de 10 sesiones.</p>
+        <a href="#presencial" class="card-link">Ver 1:1 y bono <i class="ti ti-arrow-right"></i></a>
+      </div>
     </div>
   </section>
 
   <section id="precios">
-    <div class="section-label">Precios · Revisión semanal</div>
+    <div class="section-label">Coaching online · Revisión semanal</div>
     <div class="pricing-grid">
       <div class="price-card">
-        <p class="price-name">Entrenamiento</p>
+        <p class="price-name">Entrenamientos</p>
         <p class="price-sub">Plan de rutina personalizado</p>
         <div class="price-amount">
-          <span class="price-big">70€</span>
+          <span class="price-big">60€</span>
           <span class="price-per">/ mes</span>
         </div>
         <ul class="price-features">
           <li><i class="ti ti-check"></i>Rutina 100% personalizada</li>
-          <li><i class="ti ti-check"></i>Revisión semanal</li>
+          <li><i class="ti ti-check"></i>Revisión semanal por chat</li>
           <li><i class="ti ti-check"></i>Ajustes según progreso</li>
           <li><i class="ti ti-check"></i>Soporte por mensajería</li>
         </ul>
-        <a href="#contacto" class="price-btn" onclick="selectPlan('Plan de entrenamiento personalizado')">Contratar plan</a>
+        <a href="#contacto" class="price-btn" onclick="selectPlan('Plan de entrenamiento personalizado')">Empezar · 60€/mes</a>
       </div>
       <div class="price-card">
-        <p class="price-name">Nutrición</p>
-        <p class="price-sub">Plan de alimentación personalizado</p>
-        <div class="price-amount">
-          <span class="price-big">70€</span>
-          <span class="price-per">/ mes</span>
-        </div>
-        <ul class="price-features">
-          <li><i class="ti ti-check"></i>Plan nutricional personalizado</li>
-          <li><i class="ti ti-check"></i>Revisión semanal</li>
-          <li><i class="ti ti-check"></i>Ajuste de dieta según progreso</li>
-          <li><i class="ti ti-check"></i>Soporte por mensajería</li>
-        </ul>
-        <a href="#contacto" class="price-btn" onclick="selectPlan('Plan de nutrición personalizado')">Contratar plan</a>
-      </div>
-      <div class="price-card featured">
-        <span class="price-badge">Más completo</span>
         <p class="price-name">Entrenamiento + Nutrición</p>
         <p class="price-sub">Plan completo de rutina y dieta</p>
         <div class="price-amount">
-          <span class="price-big">125€</span>
+          <span class="price-big">100€</span>
           <span class="price-per">/ mes</span>
         </div>
         <ul class="price-features">
@@ -805,7 +802,59 @@
           <li><i class="ti ti-check"></i>Revisión semanal</li>
           <li><i class="ti ti-check"></i>Guía de suplementación</li>
         </ul>
-        <a href="#contacto" class="price-btn dark" onclick="selectPlan('Pack entrenamiento + nutrición')">Contratar pack</a>
+        <a href="#contacto" class="price-btn" onclick="selectPlan('Pack entrenamiento + nutrición')">Empezar · 100€/mes</a>
+      </div>
+      <div class="price-card featured">
+        <span class="price-badge">Más personalizado</span>
+        <p class="price-name">Coaching rendimiento</p>
+        <p class="price-sub">Afina tu entreno con cargas</p>
+        <div class="price-amount">
+          <span class="price-big">149€</span>
+          <span class="price-per">/ mes</span>
+        </div>
+        <ul class="price-features">
+          <li><i class="ti ti-check"></i>Programación con RPE/RIR y cargas calculadas</li>
+          <li><i class="ti ti-check"></i>Revisiones de técnica con vídeos</li>
+          <li><i class="ti ti-check"></i>Todo lo del plan Entrenamiento + Nutrición</li>
+          <li><i class="ti ti-check"></i>Seguimiento completo por WhatsApp</li>
+          <li><i class="ti ti-check"></i>Revisión semanal</li>
+        </ul>
+        <a href="#contacto" class="price-btn dark" onclick="selectPlan('Coaching rendimiento')">Empezar · 149€/mes</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="presencial">
+    <div class="section-label">Entrenamiento 1:1 · Madrid</div>
+    <div class="pricing-grid two">
+      <div class="price-card">
+        <p class="price-name">Sesión 1:1</p>
+        <p class="price-sub">Entrenamiento presencial en Madrid</p>
+        <div class="price-amount">
+          <span class="price-big ask">A consultar</span>
+        </div>
+        <ul class="price-features">
+          <li><i class="ti ti-check"></i>Entrenamiento cara a cara</li>
+          <li><i class="ti ti-check"></i>Técnica corregida en directo</li>
+          <li><i class="ti ti-check"></i>Horario adaptado a tu agenda</li>
+          <li><i class="ti ti-check"></i>Sesiones en Madrid</li>
+        </ul>
+        <a href="#contacto" class="price-btn" onclick="selectPlan('Entrenamiento 1:1 en Madrid')">Reservar sesión</a>
+      </div>
+      <div class="price-card featured">
+        <span class="price-badge">Bono</span>
+        <p class="price-name">Bono 10 sesiones</p>
+        <p class="price-sub">10 sesiones 1:1 en Madrid</p>
+        <div class="price-amount">
+          <span class="price-big ask">A consultar</span>
+        </div>
+        <ul class="price-features">
+          <li><i class="ti ti-check"></i>10 sesiones presenciales</li>
+          <li><i class="ti ti-check"></i>Entrenamiento 100% personalizado</li>
+          <li><i class="ti ti-check"></i>Progresión y ajustes en cada sesión</li>
+          <li><i class="ti ti-check"></i>Sesiones en Madrid</li>
+        </ul>
+        <a href="#contacto" class="price-btn dark" onclick="selectPlan('Bono 10 sesiones 1:1')">Pedir bono</a>
       </div>
     </div>
   </section>
@@ -853,9 +902,9 @@
           <span class="db-label">WhatsApp<span class="db-sub">+34 618 343 109 · Respondo en menos de 24 h</span></span>
           <i class="ti ti-chevron-right"></i>
         </a>
-        <a href="https://instagram.com/georgy_ptrainer" target="_blank" class="direct-btn">
+        <a href="https://instagram.com/_iamgeorgy" target="_blank" class="direct-btn">
           <i class="ti ti-brand-instagram"></i>
-          <span class="db-label">Instagram<span class="db-sub">@georgy_ptrainer — DM abiertos</span></span>
+          <span class="db-label">Instagram<span class="db-sub">@_iamgeorgy — DM abiertos</span></span>
           <i class="ti ti-chevron-right"></i>
         </a>
       </div>
@@ -889,9 +938,11 @@
               <label>Servicio que te interesa</label>
               <select name="servicio" id="f-servicio">
                 <option value="">Selecciona una opción...</option>
-                <option value="Plan de entrenamiento personalizado — 70€ / mes">Plan de entrenamiento personalizado — 70€ / mes</option>
-                <option value="Pack entrenamiento + nutrición — 125€ / mes">Pack entrenamiento + nutrición — 125€ / mes</option>
-                <option value="Plan de nutrición personalizado — 70€ / mes">Plan de nutrición personalizado — 70€ / mes</option>
+                <option value="Plan de entrenamiento personalizado — 60€ / mes">Plan de entrenamiento personalizado — 60€ / mes</option>
+                <option value="Pack entrenamiento + nutrición — 100€ / mes">Pack entrenamiento + nutrición — 100€ / mes</option>
+                <option value="Coaching rendimiento — 149€ / mes">Coaching rendimiento — 149€ / mes</option>
+                <option value="Entrenamiento 1:1 en Madrid — sesión">Entrenamiento 1:1 en Madrid — sesión</option>
+                <option value="Bono 10 sesiones 1:1 en Madrid">Bono 10 sesiones 1:1 en Madrid</option>
               </select>
             </div>
             <div class="field">
